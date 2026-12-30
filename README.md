@@ -1,29 +1,29 @@
-> **AI agent instructions (organization-wide):** Before working on code, issues, or pull requests, read and follow the [organization `AGENTS.md`](https://github.com/ores-truffle-oreslang/.github/blob/main/AGENTS.md), including its **merge-first stealth-development policy**. Honor any repository-local `AGENTS.md`, explicit holds, and GitHub-enforced rules.
+> **AI agent instructions (organization-wide):** Before working on code, issues, or pull requests, read and follow the [organization `AGENTS.md`](https://github.com/atto-lang/.github/blob/main/AGENTS.md), including its **merge-first stealth-development policy**. Honor any repository-local `AGENTS.md`, explicit holds, and GitHub-enforced rules.
 
 # html-js-css-syntax-highlighter
 
 ## AttoLang organization naming note (2026-11-18)
 
-This supporting tool/fork is hosted under the historical Oreslang organization. **AttoLang** is the current public name of the language (formerly Oreslang); its [language specification](https://github.com/atto-lang/atto-spec), [organization](https://github.com/atto-lang), and [portable conformance tests](https://github.com/atto-lang/atto-platform-conformance) live under `atto-lang`. This note **does not rename this independent tool, change its upstream identity, or imply a one-to-one AttoLang repository successor**. Preserve its own supported commands, scope and attribution below.
+This repository is hosted at [atto-lang/html-js-css-syntax-highlighter](https://github.com/atto-lang/html-js-css-syntax-highlighter). **AttoLang** is the current public name of the language (formerly Oreslang); its [language specification](https://github.com/atto-lang/atto-spec), [organization](https://github.com/atto-lang), and [portable conformance tests](https://github.com/atto-lang/atto-platform-conformance) live under `atto-lang`. This note **does not rename this independent tool, change its upstream identity, or imply a one-to-one AttoLang repository successor**. Preserve its own supported commands, scope and attribution below.
 
 A small, dependency-free syntax highlighter with two kinds of plugins:
 
 - **language plugins** tokenize source code;
 - **renderer / template adapters** turn tokens into safe output for a rendering environment.
 
-Bundled language plugins currently cover Oreslang, HTML, CSS, JavaScript/TypeScript, and Astro templates.
+Bundled language plugins currently cover AttoLang, HTML, CSS, JavaScript/TypeScript, and Astro templates.
 
-## Oreslang
+## AttoLang
 
 ```js
 import { highlight } from "@ores-truffle-oreslang/html-js-css-syntax-highlighter";
 
-const html = highlight(source, "oreslang");
+const html = highlight(source, "atto");
 ```
 
-Oreslang aliases `ores` and `ores-lang` are also registered.
+Use `atto`, `attolang`, or `atto-lang` for AttoLang. The plugin ID `oreslang` and aliases `ores` and `ores-lang` remain available.
 
-The bundled Oreslang grammar explicitly recognizes contextual language words used in current examples, including `match`, `over`, `on`, and `end`.
+The bundled AttoLang grammar explicitly recognizes contextual language words used in current examples, including `match`, `over`, `on`, and `end`.
 
 ## Astro
 
@@ -87,13 +87,13 @@ npm run check
 
 ## Language security and parity
 
-The Oreslang grammar treats nested `/* ... */` comments and quoted/template literals as opaque spans before applying keyword rules, preventing comment text from masquerading as executable code. Current actor keywords include `isolated`, `critical`, and `suspends`; removed symbolic `%`, `^`, and `^^` operators are not colored as valid Oreslang operators. Rendering escapes HTML, and duplicate renderer registrations fail closed.
+The AttoLang grammar treats nested `/* ... */` comments and quoted/template literals as opaque spans before applying keyword rules, preventing comment text from masquerading as executable code. Current actor keywords include `isolated`, `critical`, and `suspends`; removed symbolic `%`, `^`, and `^^` operators are not colored as valid AttoLang operators. Rendering escapes HTML, and duplicate renderer registrations fail closed.
 
 ## Compiler-pinned cross-editor corpus
 
 `conformance/oreslang-syntax-v1.json` is byte-identical to the manifest in the
 VS Code and Sublime repos. It pins Java lexer and EBNF Git blob hashes and
-separately records forward-looking Oreslang syntax decisions. Source-free
+separately records forward-looking AttoLang syntax decisions. Source-free
 `test/conformance.test.js` verifies token conservation, keyword and runtime
 color classes, Symbol boundaries and negative examples.
 
@@ -117,7 +117,7 @@ Merge requires independent review and authentic compiler-backed evidence.
 
 ## Separate current and target language profiles
 
-`src/plugins/oreslang.js` is the default compiler-current highlighter; this is the only Oreslang plugin registered by default. `src/plugins/oreslang-target-preview.js` exports an explicitly unregistered `oreslangPreview` for 50-case proposed-language conformance tests. It is **not** proof of current compiler or guest acceptance. Browser HTML safety tests run on the default; preview fixtures run on the preview tokenizer. Promotion requires private compiler evidence and independent review.
+`src/plugins/oreslang.js` is the default compiler-current highlighter; this is the only AttoLang plugin registered by default. `src/plugins/oreslang-target-preview.js` exports an explicitly unregistered `oreslangPreview` for 50-case proposed-language conformance tests. It is **not** proof of current compiler or guest acceptance. Browser HTML safety tests run on the default; preview fixtures run on the preview tokenizer. Promotion requires private compiler evidence and independent review.
 
 ## Repository ownership and legacy-exit decision (2026-11-08)
 
