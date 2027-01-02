@@ -8,7 +8,7 @@ import {createHash} from 'node:crypto';
 
 const pkg=JSON.parse(readFileSync(new URL('../package.json',import.meta.url)));
 const allowed=new Set([
-  'package/package.json','package/README.md','package/LICENSE',
+  'package/package.json','package/README.md','package/LICENSE','package/license.md',
   ...pkg.files.map(name=>'package/'+name)
 ]);
 const temp=mkdtempSync(join(tmpdir(),'oreslang-package-smoke-'));
